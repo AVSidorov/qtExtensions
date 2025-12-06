@@ -52,6 +52,14 @@ void TerminalWidget::setCompleter(QCompleter *completer) {
 }
 
 void TerminalWidget::keyPressEvent(QKeyEvent *e) {
+    auto curBlock = document()->findBlock(textCursor().position());
+    auto blockNum = curBlock.blockNumber();
+    auto docBlockCount = document()->blockCount();
+    if (blockNum != docBlockCount-1 && e->key() != Qt::Key_Down) {
+        e->ignore();
+        return;
+    }
+
     if (d->completer && d->completer->popup()->isVisible()) {
         if (e->key() == Qt::Key_Enter || e->key() == Qt::Key_Return) {
             d->insertMode = true;
