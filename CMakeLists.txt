@@ -14,7 +14,6 @@ add_executable(${PROJECT_NAME}
                src/main.cpp
         src/TerminalWidget.cpp
         src/TerminalWidget.h
-        src/TerminalWidget.ui
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE Qt::Widgets )

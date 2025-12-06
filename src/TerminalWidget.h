@@ -6,29 +6,20 @@
 #define QT_COMPLETER_TERMINALWIDGET_H
 
 #include <QPlainTextEdit>
-
-
-QT_BEGIN_NAMESPACE
-
-namespace Ui {
-    class TerminalWidget;
-}
-
-QT_END_NAMESPACE
+#include <QCompleter>
 
 class TerminalWidget : public QPlainTextEdit {
     Q_OBJECT
 
 public:
     explicit TerminalWidget(QWidget *parent = nullptr);
-
     ~TerminalWidget() override;
+    void setCompleter(QCompleter *completer);
 
 protected:
     void keyPressEvent(QKeyEvent *e) override;
 
 private:
-    Ui::TerminalWidget *ui;
     struct Data;
     std::unique_ptr<Data> d;
 };
